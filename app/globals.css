@@ -1,0 +1,233 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --surface: #fafafa;
+  --surface-muted: #f4f4f5;
+  --surface-card: #ffffff;
+  --ink: #09090b;
+  --ink-muted: #52525b;
+  --ink-subtle: #71717a;
+  --line: #e4e4e7;
+  --line-strong: #d4d4d8;
+
+  /* Consistent Diagram Color Legend (Light) */
+  --diag-bg: #f8fafc;
+  --diag-arrow: #64748b;
+  --diag-text: #0f172a;
+  --diag-sub: #475569;
+  --diag-divider: #cbd5e1;
+
+  --diag-llm-fill: #dbeafe;
+  --diag-llm-stroke: #2563eb;
+  --diag-llm-text: #1e3a8a;
+
+  --diag-tool-fill: #dcfce7;
+  --diag-tool-stroke: #16a34a;
+  --diag-tool-text: #14532d;
+
+  --diag-store-fill: #ffedd5;
+  --diag-store-stroke: #ea580c;
+  --diag-store-text: #7c2d12;
+
+  --diag-agent-fill: #f3e8ff;
+  --diag-agent-stroke: #9333ea;
+  --diag-agent-text: #581c87;
+
+  --diag-user-fill: #f1f5f9;
+  --diag-user-stroke: #64748b;
+  --diag-user-text: #1e293b;
+}
+
+.dark {
+  color-scheme: dark;
+  --surface: #09090b;
+  --surface-muted: #18181b;
+  --surface-card: #111113;
+  --ink: #f4f4f5;
+  --ink-muted: #a1a1aa;
+  --ink-subtle: #71717a;
+  --line: #27272a;
+  --line-strong: #3f3f46;
+
+  /* Consistent Diagram Color Legend (Dark) */
+  --diag-bg: #0f1115;
+  --diag-arrow: #94a3b8;
+  --diag-text: #f1f5f9;
+  --diag-sub: #94a3b8;
+  --diag-divider: #334155;
+
+  --diag-llm-fill: #1e3a5f;
+  --diag-llm-stroke: #60a5fa;
+  --diag-llm-text: #dbeafe;
+
+  --diag-tool-fill: #143322;
+  --diag-tool-stroke: #4ade80;
+  --diag-tool-text: #dcfce7;
+
+  --diag-store-fill: #3d2110;
+  --diag-store-stroke: #fb923c;
+  --diag-store-text: #ffedd5;
+
+  --diag-agent-fill: #2e1846;
+  --diag-agent-stroke: #c084fc;
+  --diag-agent-text: #f3e8ff;
+
+  --diag-user-fill: #1e293b;
+  --diag-user-stroke: #94a3b8;
+  --diag-user-text: #f1f5f9;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Subtle engineering grid for hero */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(128, 128, 128, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(128, 128, 128, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Inline SVG diagram semantic styles */
+.diagram-canvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+.diagram-canvas svg rect.box-llm {
+  fill: var(--diag-llm-fill);
+  stroke: var(--diag-llm-stroke);
+  stroke-width: 1.75;
+}
+.diagram-canvas svg rect.box-tool {
+  fill: var(--diag-tool-fill);
+  stroke: var(--diag-tool-stroke);
+  stroke-width: 1.75;
+}
+.diagram-canvas svg rect.box-store {
+  fill: var(--diag-store-fill);
+  stroke: var(--diag-store-stroke);
+  stroke-width: 1.75;
+}
+.diagram-canvas svg rect.box-agent {
+  fill: var(--diag-agent-fill);
+  stroke: var(--diag-agent-stroke);
+  stroke-width: 1.75;
+}
+.diagram-canvas svg rect.box-user {
+  fill: var(--diag-user-fill);
+  stroke: var(--diag-user-stroke);
+  stroke-width: 1.75;
+}
+.diagram-canvas svg rect.panel {
+  fill: none;
+  stroke: var(--diag-divider);
+  stroke-width: 1.25;
+  stroke-dasharray: 5 4;
+}
+
+.diagram-canvas svg text.t-llm { fill: var(--diag-llm-text); }
+.diagram-canvas svg text.t-tool { fill: var(--diag-tool-text); }
+.diagram-canvas svg text.t-store { fill: var(--diag-store-text); }
+.diagram-canvas svg text.t-agent { fill: var(--diag-agent-text); }
+.diagram-canvas svg text.t-user { fill: var(--diag-user-text); }
+.diagram-canvas svg text.t-main { fill: var(--diag-text); }
+.diagram-canvas svg text.t-sub { fill: var(--diag-sub); }
+
+.diagram-canvas svg .arrow {
+  stroke: var(--diag-arrow);
+  stroke-width: 1.75;
+  fill: none;
+}
+.diagram-canvas svg .arrow-dash {
+  stroke: var(--diag-arrow);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  fill: none;
+}
+.diagram-canvas svg .arrowhead {
+  fill: var(--diag-arrow);
+}
+.diagram-canvas svg .divider {
+  stroke: var(--diag-divider);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 4;
+}
+
+/* Sequence step-through states */
+.diagram-canvas svg g.seq-step {
+  transition: opacity 220ms ease, filter 220ms ease;
+}
+.diagram-canvas svg g.seq-step.is-future {
+  opacity: 0.18;
+}
+.diagram-canvas svg g.seq-step.is-done {
+  opacity: 0.72;
+}
+.diagram-canvas svg g.seq-step.is-active {
+  opacity: 1;
+}
+.diagram-canvas svg g.seq-step.is-active .arrow,
+.diagram-canvas svg g.seq-step.is-active .arrow-dash {
+  stroke: #2563eb;
+  stroke-width: 2.5;
+}
+.dark .diagram-canvas svg g.seq-step.is-active .arrow,
+.dark .diagram-canvas svg g.seq-step.is-active .arrow-dash {
+  stroke: #60a5fa;
+  stroke-width: 2.5;
+}
+.diagram-canvas svg g.seq-step.is-active circle {
+  fill: #2563eb;
+  stroke: #1d4ed8;
+}
+.dark .diagram-canvas svg g.seq-step.is-active circle {
+  fill: #3b82f6;
+  stroke: #93c5fd;
+}
+.diagram-canvas svg g.seq-step.is-active text:first-of-type {
+  fill: #ffffff;
+}
+
+/* Slim theme-matched sidebar scrollbar */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--line-strong);
+  border-radius: 9999px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--ink-subtle);
+}
+
+/* Focus ring consistency */
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

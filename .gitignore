@@ -1,0 +1,44 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js & build outputs
+/.next/
+/out/
+/build/
+/.vercel
+/coverage
+
+# misc & logs
+.DS_Store
+Thumbs.db
+desktop.ini
+*.pem
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# env files
+.env
+.env.local
+.env*.local
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# local agent & bmad tooling (not needed for app build/deploy)
+/.agents/
+/bmad-plugins/
+/_bmad/
+/_bmad-output/
+skills-lock.json
