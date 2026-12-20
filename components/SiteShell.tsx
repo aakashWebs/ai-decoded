@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, Search, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { Menu, X, Search, PanelLeftClose, PanelLeftOpen, Github, Linkedin } from "lucide-react";
 import { Sidebar } from "./Sidebar";
 import { SearchBar } from "./SearchBar";
 import { ThemeToggle } from "./ThemeToggle";
@@ -10,6 +10,8 @@ import { ProgressProvider } from "./ProgressProvider";
 import { terms } from "@/data/terms";
 
 const SIDEBAR_KEY = "ai-decoded:sidebar-open";
+const GITHUB_URL = "https://github.com/aakashWebs/ai-decoded";
+const LINKEDIN_URL = "https://www.linkedin.com/in/aakash-yadav-845a29261/";
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -133,6 +135,26 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               >
                 Browse
               </Link>
+              <a
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub repository"
+                title="GitHub"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface-card text-ink-muted transition-colors hover:border-line-strong hover:text-ink"
+              >
+                <Github className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                title="LinkedIn"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface-card text-ink-muted transition-colors hover:border-line-strong hover:text-ink"
+              >
+                <Linkedin className="h-4 w-4" aria-hidden="true" />
+              </a>
               <ThemeToggle />
             </div>
           </div>
@@ -206,6 +228,26 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               <Link href="/agents" className="hover:text-ink">
                 Agents
               </Link>
+              <a
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub repository"
+                className="inline-flex items-center gap-1 hover:text-ink"
+              >
+                <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>GitHub</span>
+              </a>
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                className="inline-flex items-center gap-1 hover:text-ink"
+              >
+                <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>LinkedIn</span>
+              </a>
             </div>
           </div>
         </footer>

@@ -32,6 +32,11 @@ Open `http://localhost:3000`.
 - `data/` — `categories.ts`, `terms.ts`
 - `public/` — `favicon.svg`
 
+## Links
+
+- GitHub: [github.com/aakashWebs/ai-decoded](https://github.com/aakashWebs/ai-decoded)
+- LinkedIn: [linkedin.com/in/aakash-yadav-845a29261](https://www.linkedin.com/in/aakash-yadav-845a29261/)
+
 ## Deploy to Vercel
 
 1. Push this repo to GitHub, GitLab, or Bitbucket
