@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CheckCircle2, ChevronDown, Network, RotateCcw, Sparkles } from "lucide-react";
+import { CheckCircle2, ChevronDown, HelpCircle, Network, RotateCcw, Sparkles } from "lucide-react";
 import { categories } from "@/data/categories";
 import { getTermsByCategory } from "@/data/terms";
 import { useQuizProgress } from "./ProgressProvider";
@@ -128,6 +128,19 @@ export function Sidebar({ onNavigate }: SidebarProps) {
         >
           <Network className="h-4 w-4 shrink-0 text-purple-600 dark:text-purple-400" aria-hidden="true" />
           <span>Concept Map</span>
+        </Link>
+        <Link
+          href="/quizzes"
+          onClick={onNavigate}
+          aria-current={pathname === "/quizzes" ? "page" : undefined}
+          className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-colors ${
+            pathname === "/quizzes"
+              ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
+              : "border-line bg-surface-card text-ink hover:border-line-strong hover:bg-surface-muted"
+          }`}
+        >
+          <HelpCircle className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+          <span>All Quizzes</span>
         </Link>
       </div>
 

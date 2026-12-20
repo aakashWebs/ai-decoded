@@ -110,6 +110,12 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 <Search className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
+                href="/quizzes"
+                className="hidden rounded-lg px-3 py-1.5 text-sm font-medium text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink sm:inline-flex"
+              >
+                Quizzes
+              </Link>
+              <Link
                 href="/map"
                 className="hidden rounded-lg px-3 py-1.5 text-sm font-medium text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink sm:inline-flex"
               >
@@ -182,6 +188,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               AI Decoded — Visual AI reference for software engineers ({terms.length} terms, {terms.length * 3} diagrams).
             </p>
             <div className="flex items-center gap-4">
+              <Link href="/quizzes" className="hover:text-ink">
+                Quizzes
+              </Link>
               <Link href="/map" className="hover:text-ink">
                 Concept Map
               </Link>

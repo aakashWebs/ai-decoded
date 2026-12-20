@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/`, changeFrequency: "weekly", priority: 1 },
     { url: `${BASE_URL}/stack`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE_URL}/map`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE_URL}/quizzes`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE_URL}/search`, changeFrequency: "weekly", priority: 0.8 },
   ];
 
